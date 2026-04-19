@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BGEC 109 · Presentation Coach · Week 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #1A7A6E;
+    --teal-dark: #0F4F48;
+    --teal-light: #E8F4F2;
+    --orange: #E8631A;
+    --orange-light: #FFF3ED;
+    --gold: #C8941A;
+    --dark: #0D1B19;
+    --mid: #2A4A45;
+    --grey: #8A9E9C;
+    --white: #FAFFFE;
+    --fr-bg: #E0F2EE;
+    --en-bg: #FFF1E8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--teal-dark) 0%, var(--teal) 60%, #2A9D8F 100%);
+    padding: 28px 24px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 180px; height: 180px;
+    border: 2px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 30px;
+    width: 100px; height: 100px;
+    border: 1.5px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .header-badge {
+    display: inline-block;
+    background: var(--orange);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  header p {
+    font-size: 13px;
+    opacity: 0.75;
+    font-weight: 300;
+  }
+
+  /* ── TAB NAV ── */
+  .tab-nav {
+    display: flex;
+    overflow-x: auto;
+    background: var(--teal-dark);
+    border-bottom: 2px solid rgba(255,255,255,0.06);
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 12px 16px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.5);
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab-btn.active {
+    color: var(--orange);
+    border-bottom-color: var(--orange);
+  }
+
+  /* ── CONTENT ── */
+  .content { padding: 16px; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── SCENE CARD ── */
+  .scene-card {
+    background: var(--mid);
+    border-radius: 12px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .scene-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--teal-dark);
+    cursor: pointer;
+    user-select: none;
+  }
+  .scene-num {
+    background: var(--orange);
+    color: white;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .scene-info { flex: 1 }
+  .scene-tag {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--orange);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .scene-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+  }
+  .scene-role { font-size: 11px; opacity: 0.6; margin-top: 1px; }
+  .chevron {
+    font-size: 16px;
+    opacity: 0.6;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+  .scene-card.open .chevron { transform: rotate(180deg); }
+  .scene-body { display: none; padding: 14px; }
+  .scene-card.open .scene-body { display: block; }
+
+  /* ── SLIDE REF ── */
+  .slide-ref {
+    display: flex;
+    gap: 6px;
+    align-items: flex-start;
+    background: rgba(26,122,110,0.15);
+    border-left: 3px solid var(--teal);
+    padding: 8px 10px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 10px;
+    font-size: 11px;
+  }
+  .slide-ref strong { color: var(--teal); flex-shrink: 0; }
+
+  /* ── MINDSET ── */
+  .mindset {
+    background: var(--orange-light);
+    color: var(--dark);
+    border-left: 3px solid var(--orange);
+    padding: 8px 10px;
+    border-radius: 0 8px 8px 0;
+    font-size: 11px;
+    font-style: italic;
+    margin-bottom: 10px;
+  }
+  .mindset strong { color: var(--orange); }
+
+  /* ── COACH NOTES ── */
+  .coach-box {
+    background: rgba(200,148,26,0.08);
+    border: 1px solid rgba(200,148,26,0.2);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 12px;
+  }
+  .coach-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .coach-item {
+    font-size: 11px;
+    line-height: 1.6;
+    opacity: 0.85;
+    padding: 4px 0 4px 14px;
+    position: relative;
+  }
+  .coach-item::before {
+    content: '›';
+    position: absolute; left: 2px;
+    color: var(--gold);
+  }
+
+  /* ── LINE BLOCKS ── */
+  .line-block { margin-bottom: 12px; }
+  .line-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--teal);
+    padding: 6px 10px;
+    border-radius: 6px 6px 0 0;
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .line-slide { opacity: 0.7; font-size: 10px; }
+  .fr-block {
+    background: var(--fr-bg);
+    color: var(--dark);
+    padding: 10px 12px;
+    font-weight: 600;
+    font-size: 13px;
+    line-height: 1.6;
+    border-left: 3px solid var(--teal);
+  }
+  .fr-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--teal);
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+  .en-block {
+    background: var(--en-bg);
+    color: #3A2000;
+    padding: 8px 12px;
+    font-size: 11px;
+    line-height: 1.5;
+    border-left: 3px solid var(--orange);
+  }
+  .en-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--orange);
+    letter-spacing: 1px;
+    margin-bottom: 3px;
+  }
+  .say-block {
+    background: rgba(255,255,255,0.04);
+    padding: 7px 12px;
+    font-size: 10px;
+    font-style: italic;
+    opacity: 0.75;
+    border-radius: 0 0 6px 6px;
+    border-left: 3px solid rgba(255,255,255,0.15);
+  }
+  .say-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--grey);
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+
+  /* ── VOICE PLAYER ── */
+  .voice-player {
+    background: var(--teal-dark);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .player-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .player-title::before { content: '🎙'; font-size: 14px; }
+  .play-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .play-line:last-child { border-bottom: none; }
+  .play-btn {
+    background: var(--teal);
+    border: none;
+    border-radius: 50%;
+    width: 30px; height: 30px;
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    color: white;
+    font-size: 12px;
+  }
+  .play-btn:hover { background: var(--orange); transform: scale(1.05); }
+  .play-btn.playing { background: var(--orange); }
+  .play-text { flex: 1 }
+  .play-fr {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.5;
+  }
+  .play-en {
+    font-size: 10px;
+    opacity: 0.6;
+    font-style: italic;
+    margin-top: 2px;
+  }
+  .play-controls {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+  }
+  .ctrl-btn {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    font-size: 10px;
+    font-family: 'DM Sans', sans-serif;
+    padding: 5px 10px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .ctrl-btn:hover { background: var(--teal); border-color: var(--teal); }
+  .ctrl-btn.active { background: var(--orange); border-color: var(--orange); }
+
+  /* ── SPEED INDICATOR ── */
+  .speed-bar {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    margin-top: 8px;
+    font-size: 10px;
+    opacity: 0.7;
+  }
+  .speed-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .speed-dot.active { background: var(--orange); }
+
+  /* ── COACHING TAB ── */
+  .coaching-section {
+    background: var(--mid);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .coaching-head {
+    background: linear-gradient(90deg, var(--teal-dark), var(--teal));
+    padding: 12px 14px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .coaching-icon { font-size: 18px; }
+  .coaching-body { padding: 14px; }
+  .tip-card {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .tip-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    width: 32px; height: 32px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .tip-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--orange);
+    margin-bottom: 4px;
+  }
+  .tip-text { font-size: 11px; opacity: 0.8; line-height: 1.6; }
+
+  /* ── VOCAB TAB ── */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .vocab-card {
+    background: var(--mid);
+    border-radius: 10px;
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .vocab-card:hover { border-color: var(--teal); transform: translateY(-1px); }
+  .vocab-fr {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teal);
+    margin-bottom: 3px;
+  }
+  .vocab-en { font-size: 11px; opacity: 0.6; }
+  .vocab-play {
+    margin-top: 6px;
+    background: var(--teal);
+    border: none;
+    color: white;
+    font-size: 10px;
+    padding: 3px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-ring {
+    text-align: center;
+    padding: 16px;
+  }
+  .progress-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--teal);
+  }
+  .progress-sub { font-size: 11px; opacity: 0.6; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin: 16px 0 8px;
+  }
+
+  /* ── NOTIFICATION ── */
+  .toast {
+    position: fixed;
+    bottom: 20px; left: 50%;
+    transform: translateX(-50%) translateY(60px);
+    background: var(--teal);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: transform 0.3s;
+    z-index: 999;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── SPEAKING INDICATOR ── */
+  .speaking-wave {
+    display: none;
+    gap: 2px;
+    align-items: center;
+    height: 16px;
+  }
+  .speaking-wave.active { display: flex; }
+  .speaking-wave span {
+    display: block;
+    width: 3px;
+    background: var(--orange);
+    border-radius: 2px;
+    animation: wave 0.8s ease-in-out infinite;
+  }
+  .speaking-wave span:nth-child(2) { animation-delay: 0.1s; }
+  .speaking-wave span:nth-child(3) { animation-delay: 0.2s; }
+  .speaking-wave span:nth-child(4) { animation-delay: 0.3s; }
+  .speaking-wave span:nth-child(5) { animation-delay: 0.4s; }
+  @keyframes wave {
+    0%,100% { height: 4px; }
+    50% { height: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">HangOut Publications · BGEC 109</div>
+  <h1>Presentation Coach</h1>
+  <p>Week 1 · Saluer et Prendre Congé · All Groups</p>
+</header>
+
+<nav class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab('scripts')">📋 Scripts</button>
+  <button class="tab-btn" onclick="switchTab('voice')">🎙 Voice Player</button>
+  <button class="tab-btn" onclick="switchTab('coaching')">🏆 Coaching</button>
+  <button class="tab-btn" onclick="switchTab('vocab')">📚 Vocabulary</button>
+  <button class="tab-btn" onclick="switchTab('dialogues')">💬 Dialogues</button>
+</nav>
+
+<!-- ════════════ SCRIPTS TAB ════════════ -->
+<div id="tab-scripts" class="tab-panel active content">
+
+  <div class="section-label">Scene Breakdown — All 10 Members</div>
+
+  <!-- SCENE 1 -->
+  <div class="scene-card" id="sc1">
+    <div class="scene-header" onclick="toggleScene('sc1')">
+      <div class="scene-num">1</div>
+      <div class="scene-info">
+        <div class="scene-tag">Scene 1 — Introduction</div>
+        <div class="scene-name">Jonathan Parry Owusu</div>
+        <div class="scene-role">Host / Narrator · Index: 10344469</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="scene-body">
+      <div class="slide-ref"><strong>SLIDES:</strong> Slides 1–2: Title + Lesson Objectives</div>
+      <div class="mindset"><strong>MINDSET:</strong> You set the tone for the whole video. Be warm, confident and welcoming.</div>
+      <div class="coach-box">
+        <div class="coach-title">🎯 Delivery Notes</div>
+        <div class="coach-item">Reference the lesson title: 'Saluer et prendre conge, utiliser les formules de politesse'</div>
+        <div class="coach-item">List the 6 lesson objectives from Slide 2 on your fingers</div>
+        <div class="coach-item">Speak 30% SLOWER than feels natural</div>
+        <div class="coach-item">Pause after 'Bonjour a tous!' — let it land before continuing</div>
+        <div class="coach-item">End with a warm hand gesture toward the group</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>OPEN THE VIDEO</span><span class="line-slide">[ Slide 1 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Bonjour a tous ! Je m'appelle Jonathan Parry Owusu et je suis etudiant a l'UPSA.</div>
+        <div class="en-block"><div class="en-label">EN</div>Hello everyone! My name is Jonathan Parry Owusu and I am a student at UPSA.</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>BON-jour [big smile + eye contact] ... l'UP-SA [say it proudly]</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>INTRODUCE THE LESSON</span><span class="line-slide">[ Slide 1 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Aujourd'hui, avec mes camarades du groupe 1, nous allons vous presenter notre lecon de francais de la semaine 1 : Saluer et prendre conge !</div>
+        <div class="en-block"><div class="en-label">EN</div>Today, with my Group 1 classmates, we will present our Week 1 French lesson: Greeting and saying goodbye!</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>Slow down on 'Sa-lu-er et pren-dre con-ge' — each syllable clearly</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>LESSON OBJECTIVES</span><span class="line-slide">[ Slide 2 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Dans cette lecon, vous allez apprendre a identifier les salutations formelles et informelles, echanger des salutations en dialogue, et utiliser correctement 'tu' et 'vous'. Bonne chance et bonne ecoute !</div>
+        <div class="en-block"><div class="en-label">EN</div>In this lesson you will learn to identify formal and informal greetings, exchange greetings in dialogue form, and use 'tu' and 'vous' correctly. Good luck and enjoy!</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>Count each objective on your fingers. Pause between each. End with a warm smile.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 2 -->
+  <div class="scene-card" id="sc2">
+    <div class="scene-header" onclick="toggleScene('sc2')">
+      <div class="scene-num">2</div>
+      <div class="scene-info">
+        <div class="scene-tag">Scene 2 — Formal & Informal Greetings</div>
+        <div class="scene-name">Abdullah Idris Muhammed</div>
+        <div class="scene-role">Greetings Presenter · Index: 10344507</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="scene-body">
+      <div class="slide-ref"><strong>SLIDES:</strong> Slides 3–6: Dialogues, Formal expressions, Time-of-day chart, Informal</div>
+      <div class="mindset"><strong>MINDSET:</strong> You are teaching the most important rule in French greetings. Be precise and clear.</div>
+      <div class="coach-box">
+        <div class="coach-title">🎯 Delivery Notes</div>
+        <div class="coach-item">Slide 3: Reference Christine & Gloria dialogue as your example</div>
+        <div class="coach-item">Slide 4: Formal = Bonjour/Bonsoir + monsieur/madame/mademoiselle</div>
+        <div class="coach-item">Slide 5: Bonjour = 00h–12h. Bonsoir = 12h–24h. NB: Bonjour for first meeting even in afternoon</div>
+        <div class="coach-item">Slide 6: Informal — Salut, Ca va, Quoi de neuf, Ca marche, A plus — say with energy!</div>
+        <div class="coach-item">Use TWO hands: left = formal, right = informal</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>INTRODUCE GREETINGS</span><span class="line-slide">[ Slide 3 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Merci Jonathan ! Je m'appelle Abdullah Idris Muhammed. En francais, il y a deux types de salutations : les salutations formelles et les salutations informelles.</div>
+        <div class="en-block"><div class="en-label">EN</div>Thank you Jonathan! My name is Abdullah. In French, there are two types of greetings: formal and informal.</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>Hold up TWO fingers. Pause between each type.</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>FORMAL GREETINGS</span><span class="line-slide">[ Slide 4 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Les salutations formelles : 'Bonjour monsieur !' — 'Bonsoir madame !' — 'Bonsoir mademoiselle !' ATTENTION : 'Bonjour' de 00h a 12h. 'Bonsoir' de 12h a 24h.</div>
+        <div class="en-block"><div class="en-label">EN</div>Formal greetings: 'Good morning sir!' — 'Good evening madam!' — 'Good evening miss!' NOTE: 'Bonjour' from midnight to noon. 'Bonsoir' from noon to midnight.</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>'Bon-JOUR' [confident nod] ... 'Bon-SOIR' [different tone]. Point to the time chart.</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>INFORMAL GREETINGS</span><span class="line-slide">[ Slide 6 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Pour les salutations informelles entre amis : 'Salut !', 'Ca va ?', 'Quoi de neuf ?', 'Ca marche ?' Pour prendre conge informellement : 'A plus !', 'Tchao !', 'On se retrouve !'</div>
+        <div class="en-block"><div class="en-label">EN</div>Informal greetings between friends: 'Hi!', 'How are you?', 'What's new?', 'Everything good?' For informal goodbyes: 'See you later!', 'Ciao!', 'Catch you soon!'</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>Say informal expressions with energy! Smile and relax your body language.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3 -->
+  <div class="scene-card" id="sc3">
+    <div class="scene-header" onclick="toggleScene('sc3')">
+      <div class="scene-num">3</div>
+      <div class="scene-info">
+        <div class="scene-tag">Scene 3 — Informal Skit (Actor A)</div>
+        <div class="scene-name">Abigail Addai</div>
+        <div class="scene-role">Actor A — Afua (asks) · Index: 10344438</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="scene-body">
+      <div class="slide-ref"><strong>SLIDES:</strong> Slide 7: La Rentree Scolaire — Afua & Noel dialogue</div>
+      <div class="mindset"><strong>MINDSET:</strong> You and Micheal are old friends meeting at school. Keep it natural and warm.</div>
+      <div class="coach-box">
+        <div class="coach-title">🎯 Delivery Notes</div>
+        <div class="coach-item">'Allo ma soeur !' — very Ghanaian-French casual. Say it with warmth</div>
+        <div class="coach-item">On 'Comment ca va?' — tilt your head toward Micheal. Genuinely curious.</div>
+        <div class="coach-item">'Enchante Noel !' — hand on chest. You are genuinely pleased to meet him.</div>
+        <div class="coach-item">'On se retrouve en classe' — point forward. Natural gesture.</div>
+        <div class="coach-item">Face Micheal fully — body language, not just head turn</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>LINE 1 — OPEN THE SKIT</span><span class="line-slide">[ Slide 7 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Allo ma soeur ! [Micheal: Allo mon frere.] Comment ca va ?</div>
+        <div class="en-block"><div class="en-label">EN</div>Hey sis! [Micheal: Hey bro.] How are you?</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>'Al-LO ma soeur' — casual and warm. Rise on 'soeur'.</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>LINE 2 — WELLBEING + INTRO</span><span class="line-slide">[ Slide 7 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>[Micheal: Je vais bien. Et toi ?] Moi aussi, je vais tres bien. Je m'appelle Afua — et toi ?</div>
+        <div class="en-block"><div class="en-label">EN</div>[Micheal: I'm well. And you?] Me too, I'm very well. My name is Afua — and you?</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>'Moi AU-ssi' — emphasise 'aussi'. Smile as you introduce yourself.</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>LINE 3 — CLOSE</span><span class="line-slide">[ Slide 7 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>[Micheal: Enchantee Afua !] Enchante Noel ! On se retrouve en classe. [Micheal: Merci et a tout a l'heure.] A tout a l'heure !</div>
+        <div class="en-block"><div class="en-label">EN</div>[Micheal: Pleased to meet you Afua!] Pleased to meet you Noel! See you in class.</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>Hand on chest for 'Enchante'. Point forward on 'en classe'. Wave at end.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3B -->
+  <div class="scene-card" id="sc3b">
+    <div class="scene-header" onclick="toggleScene('sc3b')">
+      <div class="scene-num">4</div>
+      <div class="scene-info">
+        <div class="scene-tag">Scene 3 — Informal Skit (Actor B)</div>
+        <div class="scene-name">Micheal Agyekum</div>
+        <div class="scene-role">Actor B — Noel (responds) · Index: 10344504</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="scene-body">
+      <div class="slide-ref"><strong>SLIDES:</strong> Slide 7: La Rentree Scolaire — Afua & Noel dialogue</div>
+      <div class="mindset"><strong>MINDSET:</strong> You are a new student meeting Afua for the first time. Friendly, slightly shy but warm.</div>
+      <div class="coach-box">
+        <div class="coach-title">🎯 Delivery Notes</div>
+        <div class="coach-item">'Allo mon frere' — match Abigail's energy. Casual, warm response.</div>
+        <div class="coach-item">'Je vais bien. Et toi?' — slight nod before speaking. Genuine not robotic.</div>
+        <div class="coach-item">'Enchantee Afua !' — your emotional peak. Smile fully here.</div>
+        <div class="coach-item">Listen actively when Abigail speaks — nod and react</div>
+        <div class="coach-item">Small wave on 'Merci et a tout a l'heure'</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>ALL OF NOEL'S LINES</span><span class="line-slide">[ Slide 7 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Allo mon frere. → Je vais bien. Et toi ? → Je m'appelle Noel. Enchantee Afua ! → Merci et a tout a l'heure.</div>
+        <div class="en-block"><div class="en-label">EN</div>Hey bro. → I'm well. And you? → My name is Noel. Pleased to meet you Afua! → Thanks and see you soon.</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>Each response should feel natural and reactive — not like you're reading.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4 -->
+  <div class="scene-card" id="sc4">
+    <div class="scene-header" onclick="toggleScene('sc4')">
+      <div class="scene-num">5</div>
+      <div class="scene-info">
+        <div class="scene-tag">Scene 4 — Formal Skit (Actor A)</div>
+        <div class="scene-name">Alphaeus Quartey-Papafio</div>
+        <div class="scene-role">Actor A — Nina (student) · Index: 10344592</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="scene-body">
+      <div class="slide-ref"><strong>SLIDES:</strong> Slide 13: Nina meets Mr. Tagoe — formal evening greeting</div>
+      <div class="mindset"><strong>MINDSET:</strong> You are a respectful student. Use 'vous' and be polite throughout.</div>
+      <div class="coach-box">
+        <div class="coach-title">🎯 Delivery Notes</div>
+        <div class="coach-item">This is FORMAL — use 'vous' with Mr Tagoe, never 'tu'</div>
+        <div class="coach-item">'Bonsoir monsieur !' — straight posture, confident, respectful</div>
+        <div class="coach-item">'Comment allez-vous ?' — slight bow of the head</div>
+        <div class="coach-item">'Je vais bien, merci Monsieur' — clear and gracious</div>
+        <div class="coach-item">Respectful nod on 'A tout a l'heure Monsieur'</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>ALL OF NINA'S LINES</span><span class="line-slide">[ Slide 13 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Bonsoir monsieur ! → [M.Tagoe: Bonsoir Nina.] Comment allez-vous Monsieur ? → [M.Tagoe: Je vais bien et toi ?] Je vais bien, merci Monsieur. A tout a l'heure Monsieur.</div>
+        <div class="en-block"><div class="en-label">EN</div>Good evening sir! → How are you sir? → I'm well, thank you sir. See you soon, sir.</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>'Bon-SOIR' stress second syllable. 'Com-ment al-LEZ-vous' — formal and measured.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4B -->
+  <div class="scene-card" id="sc4b">
+    <div class="scene-header" onclick="toggleScene('sc4b')">
+      <div class="scene-num">6</div>
+      <div class="scene-info">
+        <div class="scene-tag">Scene 4 — Formal Skit (Actor B)</div>
+        <div class="scene-name">Newton Mantey</div>
+        <div class="scene-role">Actor B — M. Tagoe (teacher) · Index: 10344502</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="scene-body">
+      <div class="slide-ref"><strong>SLIDES:</strong> Slide 13: Nina meets Mr. Tagoe</div>
+      <div class="mindset"><strong>MINDSET:</strong> You are the teacher — calm, warm, authoritative. Model correct formal French.</div>
+      <div class="coach-box">
+        <div class="coach-title">🎯 Delivery Notes</div>
+        <div class="coach-item">'Bonsoir Nina' — warm but authoritative. You know her name.</div>
+        <div class="coach-item">'Je vais bien et toi ?' — natural pause after 'bien', then ask warmly</div>
+        <div class="coach-item">Keep posture upright — you are the authority figure in this scene</div>
+        <div class="coach-item">Warm farewell nod on 'A tout a l'heure Nina!'</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>ALL OF M. TAGOE'S LINES</span><span class="line-slide">[ Slide 13 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Bonsoir Nina. → [Nina: Comment allez-vous ?] Je vais bien et toi ? → [Nina: Je vais bien merci.] A tout a l'heure Nina !</div>
+        <div class="en-block"><div class="en-label">EN</div>Good evening Nina. → I'm well and you? → See you later Nina!</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>Authoritative but warm. Teacher energy throughout.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 5 -->
+  <div class="scene-card" id="sc5">
+    <div class="scene-header" onclick="toggleScene('sc5')">
+      <div class="scene-num">7</div>
+      <div class="scene-info">
+        <div class="scene-tag">Scene 5 — Grammar: Tu vs Vous</div>
+        <div class="scene-name">Bansumah Kaatore Ronny</div>
+        <div class="scene-role">Grammar Explainer · Index: 10344465</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="scene-body">
+      <div class="slide-ref"><strong>SLIDES:</strong> Slides 15–16: Vouvoiement ou Tutoiement</div>
+      <div class="mindset"><strong>MINDSET:</strong> You are the grammar anchor. Slow, clear, with good examples. Students will rewind this.</div>
+      <div class="coach-box">
+        <div class="coach-title">🎯 Delivery Notes</div>
+        <div class="coach-item">TU = informal (family, friend, child, couple)</div>
+        <div class="coach-item">VOUS = formal (stranger, neighbour, superior, older person, teacher)</div>
+        <div class="coach-item">ATTENTION: Always use 'vous' for a GROUP regardless of formality</div>
+        <div class="coach-item">Use TWO HANDS — left = TU, right = VOUS. Point clearly.</div>
+        <div class="coach-item">Speak at HALF speed. Students need to absorb the rule.</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>TU vs VOUS RULE</span><span class="line-slide">[ Slides 15–16 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Je m'appelle Bansumah. En francais, on utilise 'tu' dans un cadre informel — entre amis, en famille, avec un enfant. On utilise 'vous' dans un cadre formel — avec un inconnu, un superieur, une personne agee, un professeur. ATTENTION ! On emploie toujours 'vous' quand on parle a un groupe !</div>
+        <div class="en-block"><div class="en-label">EN</div>My name is Bansumah. In French, we use 'tu' informally — with friends, family, children. We use 'vous' formally — with strangers, superiors, older people, teachers. IMPORTANT! Always use 'vous' when speaking to a group!</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>'ATTENTION !' = STOP HAND + raised voice. Then say the group rule S-L-O-W-L-Y twice.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 6 -->
+  <div class="scene-card" id="sc6">
+    <div class="scene-header" onclick="toggleScene('sc6')">
+      <div class="scene-num">8</div>
+      <div class="scene-info">
+        <div class="scene-tag">Scene 6 — Pronouns & Verbs</div>
+        <div class="scene-name">Richard Tetteh Annor</div>
+        <div class="scene-role">Grammar Explainer · Index: 10344451</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="scene-body">
+      <div class="slide-ref"><strong>SLIDES:</strong> Slides 19–21: Pronouns + Etre/Aller conjugation</div>
+      <div class="mindset"><strong>MINDSET:</strong> You cover the grammar backbone of greetings. Precise and methodical.</div>
+      <div class="coach-box">
+        <div class="coach-title">🎯 Delivery Notes</div>
+        <div class="coach-item">Slide 19: Personal pronouns Je, Tu, Il/Elle, Nous, Vous, Ils/Elles</div>
+        <div class="coach-item">Emphatic forms: Moi, Toi, Lui/Elle, Nous, Vous, Eux/Elles</div>
+        <div class="coach-item">ETRE: suis, es, est, sommes, etes, sont</div>
+        <div class="coach-item">ALLER: vais, vas, va, allons, allez, vont</div>
+        <div class="coach-item">Connect ALLER to greetings — 'Comment allez-vous? Je vais bien!'</div>
+        <div class="coach-item">Point to each pronoun+verb pair. 'Je SUIS' [pause] ... 'Tu ES' [pause]</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>ETRE + ALLER CONJUGATION</span><span class="line-slide">[ Slide 21 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Je m'appelle Richard Tetteh Annor. Le verbe ETRE : Je suis, Tu es, Il est, Nous sommes, Vous etes, Ils sont. Le verbe ALLER : Je vais, Tu vas, Il va, Nous allons, Vous allez, Ils vont. ALLER s'utilise dans les salutations ! 'Comment allez-vous ?' — 'Je vais bien, merci !'</div>
+        <div class="en-block"><div class="en-label">EN</div>My name is Richard. ETRE (to be): I am, You are, He is, We are, You are, They are. ALLER (to go): I go, You go, He goes, We go, You go, They go. ALLER is used in greetings! 'How are you?' — 'I'm well, thank you!'</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>Say each form like a headline. Count on fingers. Half speed throughout.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 7 -->
+  <div class="scene-card" id="sc7">
+    <div class="scene-header" onclick="toggleScene('sc7')">
+      <div class="scene-num">9</div>
+      <div class="scene-info">
+        <div class="scene-tag">Scene 7 — Vocabulary</div>
+        <div class="scene-name">Blessing Asiedu Yirenkyi</div>
+        <div class="scene-role">Vocabulary Presenter · Index: 10344516</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="scene-body">
+      <div class="slide-ref"><strong>SLIDES:</strong> Slide 24: Full vocabulary table — 3 columns</div>
+      <div class="mindset"><strong>MINDSET:</strong> You are giving students a complete vocabulary toolkit. Be clear and thorough.</div>
+      <div class="coach-box">
+        <div class="coach-title">🎯 Delivery Notes</div>
+        <div class="coach-item">Column 1: To greet — Bonjour, Salut, Bonsoir, Bonjour tout le monde, Ca va?</div>
+        <div class="coach-item">Column 2: To ask how — Comment ca va?, Comment allez-vous?, Ca va?</div>
+        <div class="coach-item">Column 3: Goodbyes — Au revoir, A bientot, Tchao, Bonne nuit, A demain</div>
+        <div class="coach-item">For each word: say it once clearly, then give a short example</div>
+        <div class="coach-item">End each column: 'Voila comment on [salue/demande/prend conge] en francais!'</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>FULL VOCABULARY</span><span class="line-slide">[ Slide 24 ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Je m'appelle Blessing. Pour saluer : Bonjour, Salut, Bonsoir ! Pour demander : Comment ca va ? Comment allez-vous ? Pour prendre conge : Au revoir ! A bientot ! Tchao ! Bonne nuit !</div>
+        <div class="en-block"><div class="en-label">EN</div>My name is Blessing. To greet: Hello, Hi, Good evening! To ask: How are you? How are you? (formal) To say goodbye: Goodbye! See you soon! Ciao! Good night!</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>Say each with different energy. Mix it up — don't be monotone.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 8 -->
+  <div class="scene-card" id="sc8">
+    <div class="scene-header" onclick="toggleScene('sc8')">
+      <div class="scene-num">10</div>
+      <div class="scene-info">
+        <div class="scene-tag">Scene 8 — Conclusion</div>
+        <div class="scene-name">Mansura Awudu Basintale</div>
+        <div class="scene-role">Conclusion — Closes the video · Index: 10344447</div>
+      </div>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="scene-body">
+      <div class="slide-ref"><strong>SLIDES:</strong> Final slide / Thank You</div>
+      <div class="mindset"><strong>MINDSET:</strong> You close for the whole group. Energy, warmth and pride. Make it memorable.</div>
+      <div class="coach-box">
+        <div class="coach-title">🎯 Delivery Notes</div>
+        <div class="coach-item">Summarise on fingers: salutations, tu/vous, pronoms, etre, aller, vocabulaire</div>
+        <div class="coach-item">Look DIRECTLY into camera for 'merci de nous avoir regardes'</div>
+        <div class="coach-item">Raise your hand to cue the GROUP WAVE</div>
+        <div class="coach-item">Everyone says 'Merci beaucoup!' and waves together — big energy!</div>
+      </div>
+      <div class="line-block">
+        <div class="line-header"><span>SUMMARY + GROUP WAVE</span><span class="line-slide">[ Final Slide ]</span></div>
+        <div class="fr-block"><div class="fr-label">FR</div>Je m'appelle Mansura. Dans cette video, nous avons appris les salutations formelles et informelles, la difference entre 'tu' et 'vous', les pronoms personnels, et la conjugaison des verbes 'etre' et 'aller'. Au nom du Groupe 1, merci de nous avoir regardes. Merci beaucoup et a bientot !</div>
+        <div class="en-block"><div class="en-label">EN</div>My name is Mansura. In this video we learned formal and informal greetings, the difference between 'tu' and 'vous', personal pronouns, and conjugation of 'etre' and 'aller'. On behalf of Group 1, thank you for watching. Thank you and see you soon!</div>
+        <div class="say-block"><div class="say-label">SAY IT</div>RAISE HAND to cue group wave on 'Merci beaucoup!' Eye contact into camera lens.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ VOICE PLAYER TAB ════════════ -->
+<div id="tab-voice" class="tab-panel content">
+  <div class="section-label">🎙 Listen & Repeat — Click to Hear</div>
+
+  <div style="background:rgba(26,122,110,0.1);border:1px solid var(--teal);border-radius:10px;padding:12px;margin-bottom:14px;font-size:11px;opacity:0.85;">
+    💡 <strong>How to use:</strong> Tap any ▶ button to hear the French phrase read aloud. Use <strong>Slow</strong> for learning, <strong>Normal</strong> for practice, <strong>Fast</strong> to test yourself. Adjust speed with the speed dots.
+  </div>
+
+  <div class="voice-player">
+    <div class="player-title">Greetings — Les Salutations</div>
+    <div id="speed-display" style="font-size:10px;opacity:0.6;margin-bottom:8px;">Speed: <span id="spd-label">Normal</span></div>
+    <div class="speed-bar">
+      <span style="font-size:10px;margin-right:4px;">Speed:</span>
+      <div class="speed-dot" onclick="setSpeed(0.6,'Slow')" title="Slow"></div>
+      <div class="speed-dot active" onclick="setSpeed(1,'Normal')" title="Normal"></div>
+      <div class="speed-dot" onclick="setSpeed(1.3,'Fast')" title="Fast"></div>
+      <div class="speed-dot" onclick="setSpeed(1.6,'Very Fast')" title="Very Fast"></div>
+      <span style="font-size:10px;margin-left:4px;opacity:0.5;" id="speed-label-txt">1x</span>
+    </div>
+  </div>
+
+  <div class="voice-player">
+    <div class="player-title">Formal Greetings / Salutations formelles</div>
+    <div id="pl-formal"></div>
+  </div>
+
+  <div class="voice-player">
+    <div class="player-title">Informal Greetings / Salutations informelles</div>
+    <div id="pl-informal"></div>
+  </div>
+
+  <div class="voice-player">
+    <div class="player-title">Goodbyes / Prendre congé</div>
+    <div id="pl-goodbye"></div>
+  </div>
+
+  <div class="voice-player">
+    <div class="player-title">Verb Conjugations / Conjugaisons</div>
+    <div id="pl-verbs"></div>
+  </div>
+
+  <div class="voice-player">
+    <div class="player-title">Full Dialogue Practice — Informal</div>
+    <div id="pl-dialogue"></div>
+  </div>
+</div>
+
+<!-- ════════════ COACHING TAB ════════════ -->
+<div id="tab-coaching" class="tab-panel content">
+
+  <div class="section-label">Performance Coaching Methods</div>
+
+  <div class="coaching-section">
+    <div class="coaching-head"><span class="coaching-icon">🎭</span> Body Language & Presence</div>
+    <div class="coaching-body">
+      <div class="tip-card"><div class="tip-icon">👁</div><div><div class="tip-title">EYE CONTACT RULE</div><div class="tip-text">Always look at the camera LENS — not the screen. The screen is your mirror. The lens is your audience. Taping a small sticker next to the lens helps you remember where to look.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">🧍</div><div><div class="tip-title">POSTURE = CONFIDENCE</div><div class="tip-text">Stand or sit upright. Roll your shoulders back. Chin slightly up. Even if you're nervous, your posture signals confidence to the viewer. For formal scenes — no slouching. For informal skits — relax your body intentionally.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">🤲</div><div><div class="tip-title">USE YOUR HANDS</div><div class="tip-text">Gestures make French come alive. Count on fingers when listing. Put your hand on your chest for 'J'aime' or 'Enchante'. Use a STOP HAND for 'Attention!'. Point to props or partners when referencing them. Still hands = dead energy.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">😊</div><div><div class="tip-title">FACIAL EXPRESSION</div><div class="tip-text">Your face is always on camera. Practice in a mirror. 'Enchante!' = full smile. 'Attention!' = serious face. 'J'adore ma famille!' = warm, emotional. Flat expressions kill marks. Overacting is better than nothing.</div></div></div>
+    </div>
+  </div>
+
+  <div class="coaching-section">
+    <div class="coaching-head"><span class="coaching-icon">🗣</span> Voice & Pronunciation</div>
+    <div class="coaching-body">
+      <div class="tip-card"><div class="tip-icon">🐢</div><div><div class="tip-title">THE 30% RULE</div><div class="tip-text">Speak 30% SLOWER than feels natural. You will feel like you are going too slow — but on camera, your natural speed sounds like rushing. French needs breathing room. Pause after key words like 'Bonjour!' before continuing.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">📢</div><div><div class="tip-title">PROJECTION — 70% VOLUME</div><div class="tip-text">Speak at 70% of your full volume. Not shouting, not whispering. Project as if speaking to someone 3 metres away. The phone microphone amplifies naturally, so clear projection beats shouting.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">🔤</div><div><div class="tip-title">SYLLABLE BREAKDOWN</div><div class="tip-text">For difficult words, break them into syllables: 'vou-voi-e-ment', 'tu-to-ie-ment', 'sa-lu-ta-tions', 'in-for-mel-les'. Practise each syllable separately, then join them. Don't rush through unfamiliar words.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">🔊</div><div><div class="tip-title">FRENCH NASAL SOUNDS</div><div class="tip-text">'On' in 'bonjour', 'monsieur', 'allons' — say it through your nose, not your mouth. 'Un' in 'un ami' — similar nasal sound. 'En/An' in 'enchante', 'dans' — nasal. Practice: hold your nose closed and try to say the sound — you'll feel the vibration.</div></div></div>
+    </div>
+  </div>
+
+  <div class="coaching-section">
+    <div class="coaching-head"><span class="coaching-icon">🎬</span> Skit Performance Tips</div>
+    <div class="coaching-body">
+      <div class="tip-card"><div class="tip-icon">🔄</div><div><div class="tip-title">REHEARSE TOGETHER 3X MINIMUM</div><div class="tip-text">For skit pairs (Abigail+Micheal, Alphaeus+Newton) — run the full skit at least 3 times before filming. First run: just remember the lines. Second run: add body language. Third run: full performance energy.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">↔️</div><div><div class="tip-title">FACE YOUR PARTNER, NOT THE CAMERA</div><div class="tip-text">In skit scenes, turn your WHOLE BODY toward your partner — not just your head. The person SPEAKING should angle slightly toward camera so their face is visible. When listening, nod, react, look interested. Don't freeze.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">⚡</div><div><div class="tip-title">REACTION IS HALF THE PERFORMANCE</div><div class="tip-text">'Waouh!', 'Enchante!', 'Merci!' — your reaction to your partner's lines is as important as your own lines. Nod when they speak. Smile. Look surprised when appropriate. A good reactor makes a skit feel real.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">✂️</div><div><div class="tip-title">CUT & REDO — DON'T RESTART THE WHOLE SCENE</div><div class="tip-text">If you stumble on one line, call 'cut' and redo ONLY from that line. Not the whole scene. Save time, keep energy. The editor will cut between takes. Mark your best take filename (e.g. S3_Abigail_Take2.mp4) immediately after filming.</div></div></div>
+    </div>
+  </div>
+
+  <div class="coaching-section">
+    <div class="coaching-head"><span class="coaching-icon">🎥</span> Camera & Technical Tips</div>
+    <div class="coaching-body">
+      <div class="tip-card"><div class="tip-icon">📱</div><div><div class="tip-title">LANDSCAPE MODE — ALWAYS</div><div class="tip-text">NEVER film in portrait (vertical). Always flip your phone LANDSCAPE (horizontal). A vertical video looks terrible on any screen. This is the most common mistake that ruins student videos.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">💡</div><div><div class="tip-title">LIGHT FROM THE FRONT</div><div class="tip-text">Never film with a window behind you — it creates a dark silhouette. The window or lamp must be IN FRONT of you and slightly to the side. Test: film a 5-second clip and watch it back. If your face looks dark, move toward the light.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">📏</div><div><div class="tip-title">PHONE ON A STAND</div><div class="tip-text">NEVER handheld for speaking scenes. Phone on a stand, propped on books, or leaning against something stable. Camera at EYE LEVEL — never shooting up at your chin or down at your forehead. Distance: 1.2–1.5m for solo, 1.5–2m for skit pairs.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">🔇</div><div><div class="tip-title">SILENCE THE ROOM</div><div class="tip-text">Turn off all fans, AC units, TVs and music before every take. Close windows for street noise. Do a 5-second silence test: press record, say nothing, then listen back. If you hear hum or noise — fix it before filming. Bad audio kills French marks.</div></div></div>
+    </div>
+  </div>
+
+  <div class="coaching-section">
+    <div class="coaching-head"><span class="coaching-icon">🏅</span> Mark-Scoring Strategy</div>
+    <div class="coaching-body">
+      <div class="tip-card"><div class="tip-icon">✅</div><div><div class="tip-title">ACCURACY FIRST</div><div class="tip-text">The marker is checking: (1) correct French words, (2) correct use of tu/vous, (3) correct greeting for time of day, (4) correct conjugation of etre/aller. Get these right above everything else.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">🔖</div><div><div class="tip-title">NAME TAGS ARE COMPULSORY</div><div class="tip-text">Without a name tag (Full Name + Index Number) the marker cannot award marks to the right person. Add name tags in CapCut or VN: bold white text, teal background box, bottom-centre, 3–4 seconds at the START of each person's section.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">🌟</div><div><div class="tip-title">BONUS MARKS FROM EXPRESSION</div><div class="tip-text">Markers reward students who clearly understand the language. Facial expressions, appropriate gestures, confident delivery and good pacing all signal comprehension. A student who recites robotically vs one who performs with feeling — same words, different marks.</div></div></div>
+      <div class="tip-card"><div class="tip-icon">📝</div><div><div class="tip-title">DON'T READ FROM SCREEN</div><div class="tip-text">Eyes looking down = dead energy AND it signals you don't know your lines. Learn your lines by reading them 5 times out loud, then recording yourself without the script. Check, fix, repeat. Knowing lines = confident performance.</div></div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════ VOCAB TAB ════════════ -->
+<div id="tab-vocab" class="tab-panel content">
+  <div class="section-label">Quick Vocabulary — Tap to Hear</div>
+  <div class="vocab-grid" id="vocab-grid"></div>
+</div>
+
+<!-- ════════════ DIALOGUES TAB ════════════ -->
+<div id="tab-dialogues" class="tab-panel content">
+  <div class="section-label">Full Dialogues — Practice Mode</div>
+
+  <div style="background:rgba(26,122,110,0.1);border:1px solid var(--teal);border-radius:10px;padding:10px;margin-bottom:14px;font-size:11px;">
+    💡 Tap any line to hear it. Use <strong>Play All</strong> to run through the full dialogue automatically.
+  </div>
+
+  <div id="dialogues-container"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ─────────────────────────────────────────────
+let speechSpeed = 1.0;
+let currentUtterance = null;
+let activeBtn = null;
+
+// ── TAB SWITCHING ─────────────────────────────────────
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event.target.classList.add('active');
+}
+
+// ── SCENE TOGGLE ─────────────────────────────────────
+function toggleScene(id) {
+  const card = document.getElementById(id);
+  card.classList.toggle('open');
+}
+
+// ── SPEED ─────────────────────────────────────────────
+function setSpeed(speed, label) {
+  speechSpeed = speed;
+  document.getElementById('spd-label').textContent = label;
+  document.getElementById('speed-label-txt').textContent = speed + 'x';
+  document.querySelectorAll('.speed-dot').forEach((d, i) => {
+    d.classList.toggle('active', [0.6,1,1.3,1.6][i] === speed);
+  });
+  showToast('Speed: ' + label);
+}
+
+// ── SPEAK ─────────────────────────────────────────────
+function speak(text, btn) {
+  if (!window.speechSynthesis) { showToast('Voice not supported on this device'); return; }
+  window.speechSynthesis.cancel();
+  if (activeBtn) {
+    activeBtn.textContent = '▶';
+    activeBtn.classList.remove('playing');
+    const wave = activeBtn.parentElement.querySelector('.speaking-wave');
+    if (wave) wave.classList.remove('active');
+  }
+  if (activeBtn === btn) { activeBtn = null; return; }
+
+  const utt = new SpeechSynthesisUtterance(text);
+  utt.lang = 'fr-FR';
+  utt.rate = speechSpeed;
+  utt.pitch = 1.0;
+
+  // Try to get a French voice
+  const voices = window.speechSynthesis.getVoices();
+  const frVoice = voices.find(v => v.lang.startsWith('fr'));
+  if (frVoice) utt.voice = frVoice;
+
+  utt.onend = () => {
+    btn.textContent = '▶';
+    btn.classList.remove('playing');
+    const wave = btn.parentElement.querySelector('.speaking-wave');
+    if (wave) wave.classList.remove('active');
+    activeBtn = null;
+  };
+
+  btn.textContent = '■';
+  btn.classList.add('playing');
+  const wave = btn.parentElement.querySelector('.speaking-wave');
+  if (wave) wave.classList.add('active');
+  activeBtn = btn;
+  window.speechSynthesis.speak(utt);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ── VOICE PLAYER DATA ─────────────────────────────────
+const voiceData = {
+  formal: [
+    { fr: "Bonjour monsieur !", en: "Good morning sir!" },
+    { fr: "Bonsoir madame !", en: "Good evening madam!" },
+    { fr: "Bonsoir mademoiselle !", en: "Good evening miss!" },
+    { fr: "Comment allez-vous ?", en: "How are you? (formal)" },
+    { fr: "Je vais bien, merci.", en: "I'm well, thank you." },
+    { fr: "Bonjour, vous allez bien ?", en: "Hello, are you well?" },
+  ],
+  informal: [
+    { fr: "Salut !", en: "Hi!" },
+    { fr: "Ça va ?", en: "How are you?" },
+    { fr: "Quoi de neuf ?", en: "What's new?" },
+    { fr: "Ça marche ?", en: "Everything good?" },
+    { fr: "Comment tu vas ?", en: "How are you doing?" },
+    { fr: "Moi aussi, je vais très bien !", en: "Me too, I'm very well!" },
+    { fr: "Allo mon frère !", en: "Hey bro!" },
+    { fr: "Allo ma sœur !", en: "Hey sis!" },
+  ],
+  goodbye: [
+    { fr: "Au revoir !", en: "Goodbye!" },
+    { fr: "À bientôt !", en: "See you soon!" },
+    { fr: "À tout à l'heure !", en: "See you in a moment!" },
+    { fr: "À demain !", en: "See you tomorrow!" },
+    { fr: "Tchao !", en: "Ciao!" },
+    { fr: "Bonne journée !", en: "Have a good day!" },
+    { fr: "Bonne nuit !", en: "Good night!" },
+    { fr: "On se retrouve !", en: "Catch you later!" },
+    { fr: "A plus !", en: "See you later!" },
+  ],
+  verbs: [
+    { fr: "Je suis étudiant.", en: "I am a student." },
+    { fr: "Tu es mon ami.", en: "You are my friend." },
+    { fr: "Il est professeur.", en: "He is a teacher." },
+    { fr: "Nous sommes du groupe 1.", en: "We are from Group 1." },
+    { fr: "Vous êtes comment ?", en: "How are you? (formal/plural)" },
+    { fr: "Je vais bien, merci !", en: "I'm well, thank you!" },
+    { fr: "Comment allez-vous ?", en: "How are you? (formal)" },
+    { fr: "Nous allons bien.", en: "We are well." },
+    { fr: "Comment vas-tu ?", en: "How are you? (informal)" },
+  ],
+  dialogue: [
+    { fr: "Allo ma sœur !", en: "Hey sis!" },
+    { fr: "Allo mon frère.", en: "Hey bro." },
+    { fr: "Comment ça va ?", en: "How are you?" },
+    { fr: "Je vais bien. Et toi ?", en: "I'm well. And you?" },
+    { fr: "Moi aussi, je vais très bien.", en: "Me too, I'm very well." },
+    { fr: "Je m'appelle Afua. Et toi ?", en: "My name is Afua. And you?" },
+    { fr: "Je m'appelle Noël. Enchantée Afua !", en: "My name is Noel. Pleased to meet you Afua!" },
+    { fr: "Enchanté Noël ! On se retrouve en classe.", en: "Pleased to meet you Noel! See you in class." },
+    { fr: "Merci et à tout à l'heure.", en: "Thanks and see you soon." },
+    { fr: "À tout à l'heure !", en: "See you soon!" },
+  ]
+};
+
+function buildPlayLine(item, containerId, index) {
+  const div = document.createElement('div');
+  div.className = 'play-line';
+  div.innerHTML = `
+    <button class="play-btn" onclick="speak('${item.fr.replace(/'/g,"\\'")}', this)">▶</button>
+    <div class="play-text">
+      <div class="play-fr">${item.fr}</div>
+      <div class="play-en">${item.en}</div>
+    </div>
+    <div class="speaking-wave"><span></span><span></span><span></span><span></span><span></span></div>
+  `;
+  document.getElementById(containerId).appendChild(div);
+}
+
+function buildAllVoicePlayers() {
+  Object.keys(voiceData).forEach(key => {
+    const containerId = 'pl-' + key;
+    if (document.getElementById(containerId)) {
+      voiceData[key].forEach((item, i) => buildPlayLine(item, containerId, i));
+    }
+  });
+}
+
+// ── VOCAB GRID ─────────────────────────────────────────
+const vocabItems = [
+  { fr: "Bonjour", en: "Hello / Good morning" },
+  { fr: "Bonsoir", en: "Good evening" },
+  { fr: "Salut", en: "Hi (informal)" },
+  { fr: "Au revoir", en: "Goodbye" },
+  { fr: "À bientôt", en: "See you soon" },
+  { fr: "Merci", en: "Thank you" },
+  { fr: "Enchanté(e)", en: "Pleased to meet you" },
+  { fr: "Comment ça va ?", en: "How are you?" },
+  { fr: "Je vais bien", en: "I'm well" },
+  { fr: "Et toi ?", en: "And you?" },
+  { fr: "Moi aussi", en: "Me too" },
+  { fr: "Tu / Vous", en: "You (informal / formal)" },
+  { fr: "Je suis", en: "I am" },
+  { fr: "Nous sommes", en: "We are" },
+  { fr: "Monsieur", en: "Sir / Mr." },
+  { fr: "Madame", en: "Madam / Mrs." },
+];
+
+function buildVocabGrid() {
+  const grid = document.getElementById('vocab-grid');
+  vocabItems.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'vocab-card';
+    card.innerHTML = `
+      <div class="vocab-fr">${item.fr}</div>
+      <div class="vocab-en">${item.en}</div>
+      <button class="vocab-play" onclick="event.stopPropagation(); speak('${item.fr.replace(/'/g,"\\'")}', this)">▶ Hear it</button>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ── DIALOGUES ─────────────────────────────────────────
+const dialogues = [
+  {
+    title: "Dialogue 1 — Informal (Afua & Noël)",
+    note: "Slide 7 · Between classmates",
+    lines: [
+      { speaker: "Afua",  fr: "Allo ma sœur !", en: "Hey sis!" },
+      { speaker: "Noël",  fr: "Allo mon frère.", en: "Hey bro." },
+      { speaker: "Afua",  fr: "Comment ça va ?", en: "How are you?" },
+      { speaker: "Noël",  fr: "Je vais bien. Et toi ?", en: "I'm well. And you?" },
+      { speaker: "Afua",  fr: "Moi aussi, je vais très bien.", en: "Me too, I'm very well." },
+      { speaker: "Noël",  fr: "Enchantée Afua !", en: "Pleased to meet you Afua!" },
+      { speaker: "Afua",  fr: "Enchanté Noël ! On se retrouve en classe.", en: "Pleased to meet you Noel! See you in class." },
+      { speaker: "Noël",  fr: "Merci et à tout à l'heure.", en: "Thanks and see you soon." },
+      { speaker: "Afua",  fr: "À tout à l'heure !", en: "See you soon!" },
+    ]
+  },
+  {
+    title: "Dialogue 2 — Formal (Nina & M. Tagoe)",
+    note: "Slide 13 · Student meets teacher",
+    lines: [
+      { speaker: "Nina",     fr: "Bonsoir monsieur !", en: "Good evening sir!" },
+      { speaker: "M. Tagoe", fr: "Bonsoir Nina.", en: "Good evening Nina." },
+      { speaker: "Nina",     fr: "Comment allez-vous Monsieur ?", en: "How are you sir?" },
+      { speaker: "M. Tagoe", fr: "Je vais bien et toi ?", en: "I'm well and you?" },
+      { speaker: "Nina",     fr: "Je vais bien, merci Monsieur.", en: "I'm well, thank you sir." },
+      { speaker: "M. Tagoe", fr: "À tout à l'heure Nina !", en: "See you later Nina!" },
+      { speaker: "Nina",     fr: "À tout à l'heure Monsieur.", en: "See you later sir." },
+    ]
+  },
+  {
+    title: "Dialogue 3 — Class Greeting",
+    note: "Slide 14 · Teacher & students",
+    lines: [
+      { speaker: "Professeur", fr: "Bonjour la classe !", en: "Good morning class!" },
+      { speaker: "Élèves",     fr: "Bonjour madame.", en: "Good morning madam." },
+      { speaker: "Professeur", fr: "Comment allez-vous ?", en: "How are you?" },
+      { speaker: "Élèves",     fr: "Nous allons bien. Merci.", en: "We are well. Thank you." },
+      { speaker: "Professeur", fr: "Asseyez-vous.", en: "Sit down." },
+      { speaker: "Professeur", fr: "Au revoir et à bientôt !", en: "Goodbye and see you soon!" },
+      { speaker: "Élèves",     fr: "À bientôt madame.", en: "See you soon madam." },
+    ]
+  }
+];
+
+function buildDialogues() {
+  const container = document.getElementById('dialogues-container');
+  dialogues.forEach((dlg, di) => {
+    const sec = document.createElement('div');
+    sec.style.cssText = 'background:var(--mid);border-radius:12px;margin-bottom:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.06)';
+
+    const head = document.createElement('div');
+    head.style.cssText = 'background:var(--teal-dark);padding:12px 14px';
+    head.innerHTML = `<div style="font-family:Syne,sans-serif;font-size:13px;font-weight:700">${dlg.title}</div><div style="font-size:10px;opacity:0.6;margin-top:3px">${dlg.note}</div>`;
+
+    const body = document.createElement('div');
+    body.style.cssText = 'padding:12px';
+
+    // Play All button
+    const playAllBtn = document.createElement('button');
+    playAllBtn.className = 'ctrl-btn';
+    playAllBtn.textContent = '▶ Play All';
+    playAllBtn.style.marginBottom = '10px';
+    let playIndex = 0;
+    let playAllActive = false;
+    playAllBtn.onclick = function() {
+      if (playAllActive) {
+        window.speechSynthesis.cancel();
+        playAllActive = false;
+        playAllBtn.textContent = '▶ Play All';
+        playAllBtn.classList.remove('active');
+        return;
+      }
+      playAllActive = true;
+      playAllBtn.textContent = '■ Stop';
+      playAllBtn.classList.add('active');
+      playIndex = 0;
+      playNext();
+    };
+    function playNext() {
+      if (!playAllActive || playIndex >= dlg.lines.length) {
+        playAllActive = false;
+        playAllBtn.textContent = '▶ Play All';
+        playAllBtn.classList.remove('active');
+        return;
+      }
+      const utt = new SpeechSynthesisUtterance(dlg.lines[playIndex].fr);
+      utt.lang = 'fr-FR';
+      utt.rate = speechSpeed;
+      const voices = window.speechSynthesis.getVoices();
+      const frVoice = voices.find(v => v.lang.startsWith('fr'));
+      if (frVoice) utt.voice = frVoice;
+      // Highlight current line
+      body.querySelectorAll('.dlg-line').forEach((l,i) => {
+        l.style.background = i === playIndex ? 'rgba(26,122,110,0.25)' : '';
+      });
+      utt.onend = () => { playIndex++; setTimeout(playNext, 300); };
+      window.speechSynthesis.speak(utt);
+    }
+    body.appendChild(playAllBtn);
+
+    dlg.lines.forEach((line, li) => {
+      const lineDiv = document.createElement('div');
+      lineDiv.className = 'dlg-line';
+      lineDiv.style.cssText = 'display:flex;gap:8px;align-items:flex-start;padding:8px;border-radius:6px;margin-bottom:4px;cursor:pointer;transition:background 0.15s';
+      lineDiv.innerHTML = `
+        <div style="font-family:Syne,sans-serif;font-size:10px;font-weight:700;color:var(--teal);width:70px;flex-shrink:0;padding-top:2px">${line.speaker}</div>
+        <div style="flex:1">
+          <div style="font-size:12px;font-weight:600;color:white;line-height:1.5">${line.fr}</div>
+          <div style="font-size:10px;opacity:0.55;font-style:italic;margin-top:2px">${line.en}</div>
+        </div>
+        <button class="play-btn" style="width:26px;height:26px;font-size:10px" onclick="event.stopPropagation();speak('${line.fr.replace(/'/g,"\\'")}', this)">▶</button>
+      `;
+      lineDiv.onclick = () => {
+        const btn = lineDiv.querySelector('.play-btn');
+        speak(line.fr, btn);
+      };
+      body.appendChild(lineDiv);
+    });
+
+    sec.appendChild(head);
+    sec.appendChild(body);
+    container.appendChild(sec);
+  });
+}
+
+// ── INIT ───────────────────────────────────────────────
+window.addEventListener('load', () => {
+  // Trigger voice load
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => {};
+  buildAllVoicePlayers();
+  buildVocabGrid();
+  buildDialogues();
+});
+</script>
+</body>
+</html>
